@@ -1,0 +1,40 @@
+{
+  "experiment_name": "2p5d_bone_aware_dual_head",
+  "description": "5-slice 2.5D sliding window with dual-head CT regression + bone segmentation and area-normalized bone L1 loss",
+  "dataset": {
+    "manifest_csv": "outputs/dataset_freeze/frozen_dataset_manifest.csv",
+    "data_dir": "outputs/pair_preparation",
+    "num_slices_context": 5,
+    "bone_threshold_hu": 200.0,
+    "train_cases": 12,
+    "val_cases": 4,
+    "quarantined_test_cases": 3
+  },
+  "model": {
+    "architecture": "DualHeadUnet25D",
+    "in_channels": 5,
+    "out_channels_ct": 1,
+    "out_channels_bone": 1,
+    "ngf": 64,
+    "norm_layer": "InstanceNorm2d",
+    "bottleneck_norm": false
+  },
+  "loss": {
+    "lambda_global_ct": 1.0,
+    "lambda_bone": 3.0,
+    "lambda_seg": 1.0,
+    "seg_bce": true,
+    "seg_soft_dice": true
+  },
+  "training": {
+    "num_epochs": 100,
+    "batch_size": 1,
+    "lr": 0.0002,
+    "lr_decay": true,
+    "num_workers": 0,
+    "seed": 42,
+    "early_stopping_patience": 25,
+    "vis_interval": 5,
+    "warmstart_checkpoint": "outputs/pix2pix_training/runs/run_20261012_155449/checkpoints/best_val_checkpoint.pt"
+  }
+}

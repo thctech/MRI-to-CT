@@ -1,0 +1,11 @@
+# Install a machine-compatible PyTorch build separately.
+numpy>=1.24.0,<2.0.0
+scipy>=1.10.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+SimpleITK>=2.2.0
+scikit-image>=0.21.0
+pydicom>=2.4.0
+opencv-python>=4.7.0
+Pillow>=9.5.0
+tqdm>=4.65.0

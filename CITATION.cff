@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software repository when using its implementation."
+title: "MRI-to-CT: Feature-to-Pelvis Research Source"
+type: software
+repository-code: "https://github.com/thctech/MRI-to-CT"
+url: "https://github.com/thctech/MRI-to-CT"
+license: MIT
+authors:
+  - name: "Pelvis VR Research Group"
